@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serata giochi</title>
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<header>
+  <h1>Serata giochi</h1>
+  <p>Segnapunti, estrazione del primo giocatore e timer del turno.</p>
+</header>
+<main>
+  <section class="carta">
+    <h2>Giocatori</h2>
+    <form id="nuovo">
+      <label for="nome">Nome</label>
+      <div class="fila"><input id="nome" maxlength="20" autocomplete="off"><button>Aggiungi</button></div>
+      <p id="errore" role="alert"></p>
+    </form>
+    <button id="estrai" class="secondario">Chi comincia?</button>
+    <p id="estratto" class="grande" aria-live="polite"></p>
+  </section>
+
+  <section class="carta">
+    <h2>Timer del turno</h2>
+    <label>Durata <select id="durata"><option value="30">30 secondi</option><option value="60" selected>1 minuto</option><option value="120">2 minuti</option><option value="300">5 minuti</option></select></label>
+    <p id="tempo" class="orologio" role="timer">1:00</p>
+    <div class="fila"><button id="avvia">Avvia</button><button id="azzera" class="secondario">Ricomincia</button></div>
+  </section>
+
+  <section class="carta larga">
+    <h2>Punteggi</h2>
+    <label><input type="checkbox" id="meno"> Vince chi ha meno punti</label>
+    <p id="vuoto">Aggiungi i giocatori per iniziare.</p>
+    <form id="round" hidden>
+      <div id="righe"></div>
+      <div class="fila"><button>Registra il round</button><button type="button" id="annulla" class="secondario">Annulla ultimo round</button><button type="button" id="nuova" class="secondario">Nuova partita</button></div>
+    </form>
+  </section>
+</main>
+<script src="logica.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
